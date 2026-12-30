@@ -84,7 +84,8 @@ jobs:
           ref: main
       - run: |
           # So when only this job of an old run is started again.
-          if [ "$(./last_commit.sh)" != "$PREVIOUS" ]; then
+          last=$(./last_commit.sh)
+          if [ "$last" != "$PREVIOUS" ]; then
             echo "another run was stored since this was measured"
             exit 0
           fi

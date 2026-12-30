@@ -1,6 +1,6 @@
 # How fast the Clam compiler is
 
-Each push to the `main` of [Clam](https://github.com/clam-lang/clam) is measured with the benchmarks in its [`bench/`](https://github.com/clam-lang/clam/tree/main/bench). `results/` has a directory for each month, with a CSV file for each day, as `results/2026-12/2026-12-30.csv`. The day is that of the commit, in UTC. [measure.yml](.github/workflows/measure.yml) adds to it.
+The `main` of [Clam](https://github.com/clam-lang/clam) is measured after each push, with the benchmarks in its [`bench/`](https://github.com/clam-lang/clam/tree/main/bench). `results/` has a directory for each month, with a CSV file for each day, as `results/2026-12/2026-12-30.csv`. The day is that of the run, in UTC. [measure.yml](.github/workflows/measure.yml) adds to it.
 
 There is a row for each benchmark of each run:
 
@@ -24,6 +24,7 @@ With [DuckDB](https://duckdb.org), in a clone of this repository. What changed m
 
 ```
 duckdb -c "
+  set timezone = 'UTC';
   select date, commit, benchmark,
          round(100 * (mwords / base_mwords - 1), 1) as allocated_percent,
          round(100 * (ms / base_ms - 1), 1) as time_percent
@@ -36,6 +37,7 @@ How one benchmark went over time. `time_index` starts near 100 and follows the c
 
 ```
 duckdb -c "
+  set timezone = 'UTC';
   select date, commit, mwords,
          round(100 * exp(sum(ln(ms / base_ms)) over (order by date)), 1) as time_index
   from 'results/*/*.csv'
