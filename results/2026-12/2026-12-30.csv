@@ -367,3 +367,26 @@ date,commit,base_commit,benchmark,base_ms,ms,base_mwords,mwords,benchmarks_chang
 2026-12-30T22:22:30Z,46194735caba,1a9077746d5e,scaling/errors/250,8.39,8.327,3.4378,3.4378,false,INTEL(R) XEON(R) PLATINUM 8573C
 2026-12-30T22:22:30Z,46194735caba,1a9077746d5e,scaling/errors/500,20.793,20.491,8.2157,8.2157,false,INTEL(R) XEON(R) PLATINUM 8573C
 2026-12-30T22:22:30Z,46194735caba,1a9077746d5e,scaling/errors/1000,55.198,55.606,21.6564,21.6564,false,INTEL(R) XEON(R) PLATINUM 8573C
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,stages/parse,3.239,3.293,0.9466,0.9466,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,stages/resolve,7.401,7.56,2.342,2.3423,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,stages/check,8.725,8.902,2.7753,2.7757,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,stages/lower,10.919,11.156,3.8724,3.8727,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,stages/compile,33.175,34.028,7.6998,7.7001,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/functions/250,29.651,30.055,8.2064,8.2064,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/functions/500,55.581,57.442,16.4883,16.4883,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/functions/1000,112.438,118.346,33.1861,33.1861,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/locals/500,19.373,19.612,4.6675,4.6675,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/locals/1000,34.178,34.2,9.306,9.306,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/locals/2000,66.117,67.085,18.8169,18.8169,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/enum-values/500,7.177,7.692,1.2467,1.2467,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/enum-values/1000,10.502,11.077,2.4423,2.4423,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/enum-values/2000,17.173,17.546,4.8474,4.8474,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/modules/50,9.308,9.673,1.5786,1.5789,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/modules/100,15.038,15.349,3.5259,3.5265,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/modules/200,29.756,29.937,8.9816,8.9828,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/functor-applications/100,17.461,18.461,2.9189,2.9192,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/functor-applications/200,26.666,27.22,5.6145,5.6151,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/functor-applications/400,43.077,44.336,11.0111,11.0123,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/errors/250,7.146,7.397,3.4378,3.4378,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/errors/500,17.951,18.256,8.2157,8.2157,false,AMD EPYC 9V74 80-Core Processor
+2026-12-30T22:29:17Z,48eb5d2fae4a,46194735caba,scaling/errors/1000,48.198,49.107,21.6564,21.6564,false,AMD EPYC 9V74 80-Core Processor
