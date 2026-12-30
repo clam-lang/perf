@@ -10,7 +10,7 @@
 | `benchmarks_changed` | whether `bench/` differs between the two, so that they may not measure the same |
 | `cpu` | the processor of the runner |
 
-`allocated_words` can be compared between any two lines. `nanoseconds` can not, as the runners are not all equally fast: compare `head` with `base` of one line.
+`allocated_words` can be compared between any two lines, as long as `bench/` did not change between them. `nanoseconds` can not, as the runners are not all equally fast: compare `head` with `base` of one line.
 
 If several pushes came while one was measured, one line spans them all.
 

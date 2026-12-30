@@ -32,7 +32,11 @@ jobs:
       line: ${{ steps.measure.outputs.line }}
       previous: ${{ steps.measure.outputs.previous }}
     steps:
+      # Without `ref` it is the commit from when this run was started, which has not
+      # the line of a run that this one waited for.
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/checkout@v7
         with:
           repository: clam-lang/clam
