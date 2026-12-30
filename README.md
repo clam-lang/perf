@@ -1,24 +1,44 @@
 # How fast the Clam compiler is
 
-`history.jsonl` has a line of JSON for each time that the `main` of [Clam](https://github.com/clam-lang/clam) was measured, the oldest first. [measure.yml](.github/workflows/measure.yml) adds them. The benchmarks are in Clam's own [`bench/`](https://github.com/clam-lang/clam/tree/main/bench).
+Each push to the `main` of [Clam](https://github.com/clam-lang/clam) is measured with the benchmarks in its [`bench/`](https://github.com/clam-lang/clam/tree/main/bench). `results/` has a directory for each month, with a CSV file for each day, as `results/2026-12/2026-12-30.csv`. The day is that of the commit, in UTC. [measure.yml](.github/workflows/measure.yml) adds to it.
 
-| Field | What it is |
+There is a row for each benchmark of each run:
+
+| Column | What it is |
 | --- | --- |
-| `commit`, `date` | the commit of Clam that was measured, and when it was committed |
-| `head` | what was measured of it: `nanoseconds` and `allocated_words` of one compilation, for each benchmark |
-| `base_commit`, `base` | the `commit` of the line before, measured again in the same job. If that was not possible, it is `commit` itself. |
+| `date`, `commit` | the commit that was measured, and when it was committed |
+| `base_commit` | the commit of the run before, which is measured again in the same job. If that was not possible, it is `commit` itself. |
+| `benchmark` | the name of the benchmark |
+| `base_ms`, `ms` | how long one compilation takes, with the base and with the commit |
+| `base_mwords`, `mwords` | how many million words one compilation allocates |
 | `benchmarks_changed` | whether `bench/` differs between the two, so that they may not measure the same |
 | `cpu` | the processor of the runner |
 
-`allocated_words` can be compared between any two lines, as long as `bench/` did not change between them. `nanoseconds` can not, as the runners are not all equally fast: compare `head` with `base` of one line.
+- **Times of two runs can not be compared**, as the runners are not all equally fast. Compare `ms` with `base_ms` in one row.
+- Allocations can, as long as `bench/` did not change in between.
+- If several pushes came while one was measured, one run spans them all.
 
-If several pushes came while one was measured, one line spans them all.
+## Queries
 
-This prints how much one benchmark changed in each line, in percent of time:
+With [DuckDB](https://duckdb.org), in a clone of this repository. What changed most in one run:
 
 ```
-git pull
-jq -r --arg name stages/compile '
-  def time(runs): runs[] | select(.name == $name) | .nanoseconds;
-  [.date, .commit[:8], (100 * (time(.head) / time(.base) - 1) | round)] | @tsv' history.jsonl
+duckdb -c "
+  select date, commit, benchmark,
+         round(100 * (mwords / base_mwords - 1), 1) as allocated_percent,
+         round(100 * (ms / base_ms - 1), 1) as time_percent
+  from 'results/*/*.csv'
+  order by abs(mwords / base_mwords - 1) desc
+  limit 10"
+```
+
+How one benchmark went over time. `time_index` starts near 100 and follows the change in each run, so that it does not depend on the runner:
+
+```
+duckdb -c "
+  select date, commit, mwords,
+         round(100 * exp(sum(ln(ms / base_ms)) over (order by date)), 1) as time_index
+  from 'results/*/*.csv'
+  where benchmark = 'stages/compile'
+  order by date"
 ```

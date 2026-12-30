@@ -1,7 +1,7 @@
 name: Measure
 
-# Measures the tip of Clam's `main` against the last commit in `history.jsonl`,
-# and adds a line. The README says what is in one.
+# Measures the tip of Clam's `main` against the last commit in `results/`, and
+# adds what it finds. The README says how to read it.
 #
 # Clam starts this after each push to its `main`. Once a day it runs by itself, in
 # case that did not work, and does nothing if there is nothing new.
@@ -14,8 +14,8 @@ on:
 permissions:
   contents: read
 
-# One at a time, so that each finds the line of the one before it. If several are
-# waiting, GitHub keeps only the last, whose line then spans all their commits.
+# One at a time, so that each finds the run before it. If several are
+# waiting, GitHub keeps only the last, which then spans all their commits.
 concurrency:
   group: measure
 
@@ -29,11 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      line: ${{ steps.measure.outputs.line }}
+      run: ${{ steps.measure.outputs.run }}
       previous: ${{ steps.measure.outputs.previous }}
     steps:
       # Without `ref` it is the commit from when this run was started, which has not
-      # the line of a run that this one waited for.
+      # what a run that this one waited for found.
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -47,7 +47,7 @@ jobs:
       - id: measure
         working-directory: clam
         run: |
-          previous=$(tail -n 1 ../history.jsonl | jq -r .commit)
+          previous=$(../last_commit.sh)
           commit=$(git rev-parse HEAD)
           base=${previous:-$(git rev-parse HEAD^)}
           if git merge-base --is-ancestor "$commit" "$base"; then
@@ -61,19 +61,19 @@ jobs:
             base=$commit
             bench/against_base.sh --json "$base" > measured.json
           fi
-          line=$(jq -c \
+          run=$(jq -c \
             --arg commit "$commit" \
             --arg base_commit "$base" \
-            --arg date "$(git show -s --format=%cI HEAD)" \
+            --arg date "$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)" \
             --arg cpu "$(sed -n '/^model name/{s/^[^:]*: //p;q}' /proc/cpuinfo)" \
             '{ $commit, $date, $cpu, $base_commit } + .' measured.json)
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
-          echo "line=$line" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
 
   # A job of its own, so that nothing is built with a token that can write.
   store:
     needs: measure
-    if: needs.measure.outputs.line != ''
+    if: needs.measure.outputs.run != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -84,15 +84,16 @@ jobs:
           ref: main
       - run: |
           # So when only this job of an old run is started again.
-          if [ "$(tail -n 1 history.jsonl | jq -r .commit)" != "$PREVIOUS" ]; then
-            echo "the history has gone on since this was measured"
+          if [ "$(./last_commit.sh)" != "$PREVIOUS" ]; then
+            echo "another run was stored since this was measured"
             exit 0
           fi
-          printf '%s\n' "$LINE" >> history.jsonl
+          printf '%s' "$RUN" | ./add_run.sh
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Measure $(jq -r .commit <<< "$LINE")" history.jsonl
+          git add results
+          git commit -m "Measure $(jq -r .commit <<< "$RUN")"
           git push
         env:
-          LINE: ${{ needs.measure.outputs.line }}
+          RUN: ${{ needs.measure.outputs.run }}
           PREVIOUS: ${{ needs.measure.outputs.previous }}
