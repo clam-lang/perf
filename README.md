@@ -1,12 +1,12 @@
 # Benchmarks of `main`
 
-`history.jsonl` has a line of JSON for each push to `main`, the oldest first. [benchmarks.yml](https://github.com/clam-lang/clam/blob/main/.github/workflows/benchmarks.yml) adds them. Do not merge this branch.
+`history.jsonl` has a line of JSON for each time that `main` was measured, the oldest first. [benchmarks.yml](https://github.com/clam-lang/clam/blob/main/.github/workflows/benchmarks.yml) adds them. Do not merge this branch.
 
 | Field | What it is |
 | --- | --- |
 | `commit`, `date` | the commit of `main` that was measured, and when it was committed |
-| `head` | what was measured of it: `nanoseconds` and `allocated_words` of one run of each benchmark |
-| `base_commit`, `base` | the `commit` of the line before, measured again in the same job |
+| `head` | what was measured of it: `nanoseconds` and `allocated_words` of one compilation, for each benchmark |
+| `base_commit`, `base` | the `commit` of the line before, measured again in the same job. If that was not possible, it is `commit` itself. |
 | `benchmarks_changed` | whether `bench/` differs between the two, so that they may not measure the same |
 | `cpu` | the processor of the runner |
 
