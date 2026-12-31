@@ -236,3 +236,33 @@ date,commit,base_commit,benchmark,base_ms,ms,base_mwords,mwords,benchmarks_chang
 2026-12-31T01:23:06Z,5566e40cea49,a2b28fc40054,scaling/errors/250,9.053,9.163,3.4402,3.4408,false,AMD EPYC 7763 64-Core Processor
 2026-12-31T01:23:06Z,5566e40cea49,a2b28fc40054,scaling/errors/500,22.366,22.828,8.2224,8.2234,false,AMD EPYC 7763 64-Core Processor
 2026-12-31T01:23:06Z,5566e40cea49,a2b28fc40054,scaling/errors/1000,59.673,59.968,21.6717,21.6737,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,stages/parse,2.875,2.841,0.9467,0.9467,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,stages/resolve,6.52,6.638,2.3928,2.4424,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,stages/check,7.923,7.959,2.8273,2.8786,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,stages/lower,9.933,10.201,4.072,4.1567,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,stages/print,12.701,12.76,5.0065,5.0913,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,stages/compile,26.75,26.925,7.8997,7.9844,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/functions/250,24.683,24.583,8.2099,8.2121,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/functions/500,46.389,46.355,16.4971,16.5013,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/functions/1000,90.203,91.684,33.2054,33.2136,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/locals/500,15.815,15.771,4.6709,4.6711,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/locals/1000,28.679,28.621,9.3143,9.3145,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/locals/2000,53.963,54.786,18.8352,18.8354,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/enum-values/500,5.759,5.737,1.256,1.2622,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/enum-values/1000,8.482,8.423,2.4625,2.4747,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/enum-values/2000,13.979,14.055,4.8897,4.9139,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules/50,6.272,6.305,1.3158,1.3203,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules/100,9.189,9.306,2.5469,2.5556,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules/200,15.665,15.571,5.034,5.0512,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/functor-applications/100,13.959,14.011,3.1356,3.2174,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/functor-applications/200,21.101,21.437,6.0562,6.2194,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/functor-applications/400,35.485,36.128,11.9077,12.2335,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules-with-functors/50,20.079,21.294,5.3781,5.4674,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules-with-functors/100,36.463,39.484,11.4404,11.6179,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules-with-functors/200,80.521,91.145,26.4801,26.8327,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules-declared/50,10.692,10.669,2.9061,2.9441,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules-declared/100,18.282,18.538,5.7718,5.8475,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/modules-declared/200,34.302,34.408,11.6452,11.7964,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/errors/250,6.216,6.197,3.4408,3.4429,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/errors/500,15.028,14.97,8.2234,8.2276,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/errors/1000,39.061,38.889,21.6737,21.6819,false,Intel(R) Xeon(R) 6975P-C
