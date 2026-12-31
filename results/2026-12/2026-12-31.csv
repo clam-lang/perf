@@ -266,3 +266,33 @@ date,commit,base_commit,benchmark,base_ms,ms,base_mwords,mwords,benchmarks_chang
 2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/errors/250,6.216,6.197,3.4408,3.4429,false,Intel(R) Xeon(R) 6975P-C
 2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/errors/500,15.028,14.97,8.2234,8.2276,false,Intel(R) Xeon(R) 6975P-C
 2026-12-31T01:30:27Z,9a95fb65b635,5566e40cea49,scaling/errors/1000,39.061,38.889,21.6737,21.6819,false,Intel(R) Xeon(R) 6975P-C
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,stages/parse,4.121,4.174,0.9467,0.9467,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,stages/resolve,9.512,9.674,2.4424,2.4995,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,stages/check,11.387,11.582,2.8786,2.9723,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,stages/lower,14.573,14.787,4.1567,4.2504,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,stages/print,18.476,18.398,5.0913,5.185,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,stages/compile,50.862,51.263,7.9844,8.0782,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/functions/250,45.037,45.528,8.2121,8.213,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/functions/500,83.752,85.386,16.5013,16.5029,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/functions/1000,168.038,165.673,33.2136,33.2167,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/locals/500,27.513,28.003,4.6711,4.6712,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/locals/1000,48.423,48.86,9.3145,9.3147,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/locals/2000,91.946,92.381,18.8354,18.8355,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/enum-values/500,10.594,10.809,1.2622,1.2623,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/enum-values/1000,15.009,14.882,2.4747,2.4749,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/enum-values/2000,23.476,23.887,4.9139,4.914,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules/50,13.282,13.202,1.3203,1.3701,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules/100,20.228,19.401,2.5556,2.6553,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules/200,33.722,32.277,5.0513,5.2506,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/functor-applications/100,31.632,28.661,3.2174,3.301,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/functor-applications/200,43.565,43.453,6.2194,6.385,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/functor-applications/400,72.765,71.278,12.2335,12.5631,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules-with-functors/50,41.349,40.548,5.4674,5.5776,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules-with-functors/100,72.043,72.164,11.6179,11.8372,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules-with-functors/200,156.958,159.428,26.8327,27.2705,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules-declared/50,21.084,20.886,2.9441,3.0048,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules-declared/100,35.579,35.793,5.8475,5.9688,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/modules-declared/200,64.976,66.16,11.7964,12.0389,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/errors/250,9.192,9.181,3.4429,3.4438,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/errors/500,22.526,22.664,8.2276,8.2292,false,AMD EPYC 7763 64-Core Processor
+2026-12-31T01:37:07Z,15e6a6c4e6f1,9a95fb65b635,scaling/errors/1000,59.79,59.801,21.6819,21.685,false,AMD EPYC 7763 64-Core Processor
